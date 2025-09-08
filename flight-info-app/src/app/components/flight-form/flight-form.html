@@ -1,0 +1,105 @@
+<div class="flight-form-container">
+  <div class="header">
+    <h1>Flight Information Form</h1>
+    <button class="sign-out-btn" (click)="signOut()">Sign Out</button>
+  </div>
+
+  <div class="form-card">
+    @if (submitMessage) {
+      <div class="submit-message" [class.success]="submitSuccess" [class.error]="!submitSuccess">
+        {{ submitMessage }}
+      </div>
+    }
+
+    <form [formGroup]="flightForm" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="airline">Airline *</label>
+          <input
+            type="text"
+            id="airline"
+            formControlName="airline"
+            placeholder="Enter airline name"
+            [class.error]="getFieldError('airline')">
+          @if (getFieldError('airline')) {
+            <span class="error-text">{{ getFieldError('airline') }}</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="flightNumber">Flight Number *</label>
+          <input
+            type="text"
+            id="flightNumber"
+            formControlName="flightNumber"
+            placeholder="e.g., AA123"
+            [class.error]="getFieldError('flightNumber')">
+          @if (getFieldError('flightNumber')) {
+            <span class="error-text">{{ getFieldError('flightNumber') }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="arrivalDate">Arrival Date *</label>
+          <input
+            type="date"
+            id="arrivalDate"
+            formControlName="arrivalDate"
+            [class.error]="getFieldError('arrivalDate')">
+          @if (getFieldError('arrivalDate')) {
+            <span class="error-text">{{ getFieldError('arrivalDate') }}</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="arrivalTime">Arrival Time *</label>
+          <input
+            type="time"
+            id="arrivalTime"
+            formControlName="arrivalTime"
+            [class.error]="getFieldError('arrivalTime')">
+          @if (getFieldError('arrivalTime')) {
+            <span class="error-text">{{ getFieldError('arrivalTime') }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="numOfGuests">Number of Guests *</label>
+        <input
+          type="number"
+          id="numOfGuests"
+          formControlName="numOfGuests"
+          min="1"
+          max="50"
+          [class.error]="getFieldError('numOfGuests')">
+        @if (getFieldError('numOfGuests')) {
+          <span class="error-text">{{ getFieldError('numOfGuests') }}</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="comments">Comments (Optional)</label>
+        <textarea
+          id="comments"
+          formControlName="comments"
+          rows="4"
+          placeholder="Any additional information..."></textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="submit-btn"
+        [disabled]="isSubmitting">
+        @if (isSubmitting) {
+          <span class="loading-spinner"></span>
+          Submitting...
+        } @else {
+          Submit Flight Information
+        }
+      </button>
+    </form>
+  </div>
+</div>
